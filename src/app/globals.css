@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0609;
+  --foreground: #f5f2f3;
+  --accent: #e21456;
+  --accent-dim: #5a0a28;
+  --accent-soft: #ff3d7a;
+  --surface: #140d12;
+  --border: rgba(245, 242, 243, 0.1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-accent-soft: var(--accent-soft);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial,
+    Helvetica, sans-serif;
+}
+
+/* Each portfolio section fills the viewport; sections stack and are
+   revealed/animated individually as they're built out. */
+section.portfolio-section {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* gentle infinite bob once a skill card has landed, so the grid stays
+   alive instead of sitting perfectly still; amplitude/rotation and
+   timing are supplied per-card via inline custom properties */
+@keyframes skillFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(calc(var(--float-y, 10px) * -1)) rotate(var(--float-rot, 1deg));
+  }
+}
+
+.skill-float {
+  animation-name: skillFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* gentle continuous bob applied to a wrapper around every button/CTA, so
+   it never fights that button's own hover:scale transform (two different
+   elements, two independent transforms) */
+@keyframes buttonBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.btn-bob {
+  animation: buttonBob 2.6s ease-in-out infinite;
+}
+
+/* brief flash used when a skill card's content swaps to a new slot */
+@keyframes skillSwapFlash {
+  0% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  40% {
+    opacity: 0.15;
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.skill-swap-flash {
+  animation: skillSwapFlash 420ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-bob,
+  .skill-float {
+    animation: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
