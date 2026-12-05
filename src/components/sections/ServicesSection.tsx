@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { SERVICES } from "@/data/services";
+import GlassArrowButton from "@/components/layout/GlassArrowButton";
 import ServiceCard from "@/components/sections/ServiceCard";
 
 const TOTAL = SERVICES.length;
@@ -186,14 +186,11 @@ export default function ServicesSection() {
 
         <div className="services-reveal mt-6 md:mt-8 flex items-center justify-center gap-6">
           <span className="btn-bob inline-block">
-            <button
-              type="button"
+            <GlassArrowButton
+              direction="prev"
               aria-label="Previous service"
               onClick={prev}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground/70 transition-colors hover:border-accent hover:text-accent"
-            >
-              <FiChevronLeft className="h-5 w-5" />
-            </button>
+            />
           </span>
           <div className="flex items-center gap-2">
             {SERVICES.map((service, i) => (
@@ -212,14 +209,11 @@ export default function ServicesSection() {
             ))}
           </div>
           <span className="btn-bob inline-block" style={{ animationDelay: "250ms" }}>
-            <button
-              type="button"
+            <GlassArrowButton
+              direction="next"
               aria-label="Next service"
               onClick={next}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground/70 transition-colors hover:border-accent hover:text-accent"
-            >
-              <FiChevronRight className="h-5 w-5" />
-            </button>
+            />
           </span>
         </div>
       </div>

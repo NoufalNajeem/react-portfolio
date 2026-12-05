@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { APPS } from "@/data/apps";
 import AppCard from "@/components/sections/AppCard";
 
 const TOTAL = APPS.length;
 const VISIBLE_STEPS = 7; // how many trail positions besides the active one
-const HOLD_MS = 1500;
+const HOLD_MS = 1800;
 const POP_MS = 600;
 
 function forwardOffset(index: number, active: number) {
@@ -49,26 +49,15 @@ const FLIP_TARGET = slotFor(VISIBLE_STEPS + 1);
 export default function AppsSection() {
   const [active, setActive] = useState(0);
   const [popping, setPopping] = useState(false);
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const pausedRef = useRef(false);
-  const startedRef = useRef(false);
-  const revealedRef = useRef(false);
-  const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const popTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [inView, setInView] = useState(false);
+  const [hovered, setHovered] = useState(false);
 
-  const scheduleNext = useCallback(() => {
-    holdTimer.current = setTimeout(() => {
-      if (pausedRef.current) {
-        scheduleNext();
-        return;
-      }
-      setPopping(true);
-      popTimer.current = setTimeout(() => {
-        setActive((i) => (i + 1) % TOTAL);
-        setPopping(false);
-        scheduleNext();
-      }, POP_MS);
-    }, HOLD_MS);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const revealedRef = useRef(false);
+
+  const bringToFront = useCallback((idx: number) => {
+    setPopping(false);
+    setActive(idx);
   }, []);
 
   useEffect(() => {
@@ -77,10 +66,8 @@ export default function AppsSection() {
 
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !startedRef.current) {
-          startedRef.current = true;
-          scheduleNext();
-        }
+        setInView(entry.isIntersecting);
+
         if (entry.isIntersecting && !revealedRef.current) {
           revealedRef.current = true;
           gsap.fromTo(
@@ -90,18 +77,31 @@ export default function AppsSection() {
           );
         }
       },
-      // see ServicesSection: a flat low threshold + rootMargin fires
-      // reliably regardless of the section's own total height
       { threshold: 0, rootMargin: "0px 0px -15% 0px" }
     );
     io.observe(el);
 
-    return () => {
-      io.disconnect();
-      if (holdTimer.current) clearTimeout(holdTimer.current);
-      if (popTimer.current) clearTimeout(popTimer.current);
-    };
-  }, [scheduleNext]);
+    return () => io.disconnect();
+  }, []);
+
+  // Autoplay cycle: pause when off-screen or hovered; clicking any card brings it to front
+  useEffect(() => {
+    if (!inView) return;
+
+    if (!popping) {
+      if (hovered) return;
+      const hold = setTimeout(() => {
+        setPopping(true);
+      }, HOLD_MS);
+      return () => clearTimeout(hold);
+    }
+
+    const pop = setTimeout(() => {
+      setActive((i) => (i + 1) % TOTAL);
+      setPopping(false);
+    }, POP_MS);
+    return () => clearTimeout(pop);
+  }, [hovered, inView, popping]);
 
   return (
     <section
@@ -129,11 +129,12 @@ export default function AppsSection() {
           style={{ perspective: "1600px" }}
         >
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="relative h-[220px] w-[190px] sm:h-[270px] sm:w-[235px] md:h-[300px] md:w-[260px] xl:h-[340px] xl:w-[295px] 2xl:h-[370px] 2xl:w-[320px]">
+            <div className="relative h-[240px] w-[205px] sm:h-[285px] sm:w-[245px] md:h-[315px] md:w-[270px] xl:h-[355px] xl:w-[305px] 2xl:h-[385px] 2xl:w-[330px]">
               {APPS.map((app, i) => {
                 const s = forwardOffset(i, active);
                 const isActive = s === 0;
                 const slot = s <= VISIBLE_STEPS ? slotFor(s) : HIDDEN;
+                const isClickable = s <= VISIBLE_STEPS && slot.opacity > 0.05;
 
                 // on exit the active card flips over (a full rotateY turn)
                 // while sliding and shrinking along the same curve the
@@ -155,11 +156,18 @@ export default function AppsSection() {
                     : { ...slot, duration: 700 };
 
                 return (
-                  <div
+                  <button
                     key={app.id}
-                    className="absolute inset-0 ease-out"
-                    onMouseEnter={() => isActive && (pausedRef.current = true)}
-                    onMouseLeave={() => isActive && (pausedRef.current = false)}
+                    type="button"
+                    aria-label={
+                      isActive ? app.name : `Bring ${app.name} to front`
+                    }
+                    onClick={() => {
+                      if (!isActive) bringToFront(i);
+                    }}
+                    onMouseEnter={() => isClickable && setHovered(true)}
+                    onMouseLeave={() => setHovered(false)}
+                    className="absolute inset-0 rounded-[1.5rem] ease-out focus:outline-none"
                     style={{
                       transitionProperty: "transform, filter, opacity",
                       transitionDuration: `${style.duration}ms`,
@@ -167,11 +175,12 @@ export default function AppsSection() {
                       filter: `blur(${style.blur}px)`,
                       opacity: style.opacity,
                       zIndex: style.z,
-                      pointerEvents: isActive ? "auto" : "none",
+                      pointerEvents: isClickable ? "auto" : "none",
+                      cursor: isActive ? "default" : "pointer",
                     }}
                   >
-                    <AppCard app={app} />
-                  </div>
+                    <AppCard app={app} active={isActive} />
+                  </button>
                 );
               })}
             </div>

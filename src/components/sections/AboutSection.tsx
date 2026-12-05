@@ -78,7 +78,7 @@ export default function AboutSection() {
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[1680px] px-6 lg:px-12">
-        <div className="grid grid-cols-1 items-stretch gap-8 lg:gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[1500px]:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+        <div className="grid grid-cols-1 items-stretch gap-8 lg:gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
           {/* left column: text, capped so it can never run under the clip */}
           <div className="min-w-0 max-w-[40rem] xl:max-w-[44rem]">
             <span className="about-badge inline-block rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 text-xs font-semibold tracking-wider text-accent-soft uppercase">
@@ -175,7 +175,7 @@ export default function AboutSection() {
               figure and its ring always sit fully inside the box (nothing is
               sliced off at the edge, so nothing can read as overlapping the
               text column). */}
-          <div className="about-visual relative mx-auto aspect-[5/6] w-full max-w-[min(26rem,100%)] md:max-w-[30rem] lg:mx-0 lg:max-w-[min(34rem,100%)] lg:self-center min-[1500px]:max-w-[40rem] min-[1500px]:justify-self-start">
+          <div className="about-visual relative mx-auto aspect-[5/6] w-full max-w-[min(26rem,100%)] md:max-w-[30rem] lg:mx-0 lg:max-w-[min(44rem,100%)] lg:self-center lg:justify-self-start min-[1500px]:max-w-[min(48rem,100%)]">
             <ReplayableMedia
               src="/media/hero-turn.webp"
               alt="Noufal Najeem N"
