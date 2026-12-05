@@ -144,7 +144,7 @@ export default function HeroSection() {
     <section
       id="home"
       ref={rootRef}
-      className="portfolio-section pt-24 pb-4 md:pt-28 md:pb-6"
+      className="portfolio-section pt-20 pb-3 md:pt-28 md:pb-6"
     >
       {/* local neon ambient glow, same treatment as every other section
           (matching Contact's), on top of the shared fixed AmbientBackground */}
@@ -161,25 +161,25 @@ export default function HeroSection() {
             I&apos;m a Shopify Developer
           </span>
 
-          <h1 className="hero-heading-line mt-6 text-4xl font-bold leading-[1.1] tracking-tight md:text-6xl xl:text-7xl 2xl:text-8xl">
+          <h1 className="hero-heading-line mt-4 text-4xl font-bold leading-[1.1] tracking-tight md:mt-6 md:text-6xl xl:text-7xl 2xl:text-8xl">
             Hi, I&apos;m <span className="text-accent">Noufal</span>
           </h1>
-          <h3 className="hero-heading-line mt-3 text-lg font-semibold text-foreground/70 md:text-2xl xl:text-3xl">
+          <h3 className="hero-heading-line mt-2 text-lg font-semibold text-foreground/70 md:mt-3 md:text-2xl xl:text-3xl">
             I build Shopify{" "}
             <RotatingWord words={ROTATING_BUILDS} className="text-white" />.
           </h3>
 
-          <p className="hero-copy mt-6 max-w-lg text-foreground/70 leading-relaxed xl:max-w-xl xl:text-lg">
+          <p className="hero-copy mt-4 max-w-lg text-sm leading-relaxed text-foreground/70 md:mt-6 md:text-base xl:max-w-xl xl:text-lg">
             Shopify developer building storefronts, apps, and checkout
             extensions for ecommerce brands across the US, UAE, Saudi
             Arabia, India, and South Africa.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-4">
+          <div className="mt-5 flex flex-wrap gap-3 md:mt-8 md:gap-4">
             <span className="btn-bob inline-block">
               <a
                 href="#projects"
-                className="hero-cta inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white transition-transform hover:scale-105 xl:px-8 xl:py-4 xl:text-base"
+                className="hero-cta inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-105 md:px-6 md:py-3 xl:px-8 xl:py-4 xl:text-base"
               >
                 View My Work
                 <span aria-hidden>↗</span>
@@ -189,7 +189,7 @@ export default function HeroSection() {
               <a
                 href="/noufal-najeem-resume.pdf"
                 download
-                className="hero-cta inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-white/5 xl:px-8 xl:py-4 xl:text-base"
+                className="hero-cta inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-white/5 md:px-6 md:py-3 xl:px-8 xl:py-4 xl:text-base"
               >
                 Download CV
                 <span aria-hidden>↓</span>
@@ -197,10 +197,10 @@ export default function HeroSection() {
             </span>
           </div>
 
-          <p className="mt-10 text-xs uppercase tracking-[0.25em] text-foreground/40 xl:text-sm">
+          <p className="mt-6 text-xs uppercase tracking-[0.25em] text-foreground/40 md:mt-10 xl:text-sm">
             Technologies I work with
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-5 text-2xl text-foreground/60 xl:gap-6 xl:text-3xl">
+          <div className="mt-3 flex flex-wrap items-center gap-4 text-xl text-foreground/60 md:mt-4 md:gap-5 md:text-2xl xl:gap-6 xl:text-3xl">
             {TECH_ICONS.map(({ Icon, label, color }) => (
               <Icon
                 key={label}
@@ -217,7 +217,7 @@ export default function HeroSection() {
             height (badge through tech icons) via grid stretch, and sized
             up at larger breakpoints so it stays big and noticeable rather
             than sitting fixed-size in an increasingly wide section */}
-        <div className="hero-visual relative mx-auto w-full max-w-[26.4rem] md:max-w-[30.8rem] lg:mx-0 xl:max-w-[35.2rem] 2xl:max-w-[39.6rem]">
+        <div className="hero-visual relative mx-auto w-full max-w-[18.5rem] sm:max-w-[22rem] md:max-w-[30.8rem] lg:mx-0 xl:max-w-[35.2rem] 2xl:max-w-[39.6rem]">
           {/* dotted grid accent, echoing the reference layout */}
           <svg
             aria-hidden
@@ -252,7 +252,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div className="mt-10 md:mt-16">
+      <div className="mt-6 md:mt-16">
         <StatsRow />
       </div>
       </div>

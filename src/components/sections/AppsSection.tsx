@@ -107,7 +107,7 @@ export default function AppsSection() {
     <section
       id="apps"
       ref={sectionRef}
-      className="portfolio-section py-12 md:py-16 xl:py-20"
+      className="portfolio-section pt-5 pb-10 md:py-16 xl:py-20"
     >
       {/* local neon ambient glow, same treatment as every other section */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -125,7 +125,7 @@ export default function AppsSection() {
         </p>
 
         <div
-          className="apps-reveal relative mt-48 h-[300px] w-full sm:mt-44 sm:h-[380px] md:mt-40 md:h-[420px] xl:mt-36 xl:h-[480px] 2xl:h-[520px]"
+          className="apps-reveal relative mt-36 h-[290px] w-full sm:mt-40 sm:h-[380px] md:mt-40 md:h-[420px] xl:mt-36 xl:h-[480px] 2xl:h-[520px]"
           style={{ perspective: "1600px" }}
         >
           <div className="absolute inset-0 flex items-center justify-center">

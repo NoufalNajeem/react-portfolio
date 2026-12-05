@@ -2,7 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { FiArrowUpRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import {
+  FiArrowUpRight,
+  FiChevronDown,
+  FiChevronLeft,
+  FiChevronRight,
+  FiChevronUp,
+} from "react-icons/fi";
 import { PROJECTS } from "@/data/projects";
 import ProjectPoster from "@/components/sections/ProjectPoster";
 
@@ -13,6 +19,7 @@ export default function ProjectsSection() {
   const [slideIdx, setSlideIdx] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [inView, setInView] = useState(false);
+  const [listExpanded, setListExpanded] = useState(false);
 
   const sectionRef = useRef<HTMLDivElement>(null);
   const revealedRef = useRef(false);
@@ -89,7 +96,7 @@ export default function ProjectsSection() {
     <section
       id="projects"
       ref={sectionRef}
-      className="portfolio-section py-12 md:py-16 xl:py-20"
+      className="portfolio-section pt-10 pb-5 md:py-16 xl:py-20"
     >
       {/* local neon ambient glow */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -112,9 +119,37 @@ export default function ProjectsSection() {
         </div>
 
         {/* Editorial Split Spotlight */}
-        <div className="projects-reveal mt-8 grid grid-cols-1 items-stretch gap-6 lg:mt-12 lg:grid-cols-12 lg:gap-8">
+        <div className="projects-reveal mt-6 grid grid-cols-1 items-stretch gap-4 sm:gap-6 lg:mt-12 lg:grid-cols-12 lg:gap-8">
           {/* Left Column on desktop, Bottom scrollable list on mobile */}
-          <div className="order-2 flex max-h-[220px] flex-col gap-2 overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-black/25 p-2 sm:max-h-[250px] lg:order-1 lg:col-span-5 lg:max-h-none lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
+          <div className="order-2 flex flex-col lg:order-1 lg:col-span-5">
+            <div className="mb-2 flex items-center justify-between px-1 lg:hidden">
+              <span className="text-xs text-foreground/55">
+                {listExpanded
+                  ? `Showing all ${PROJECTS.length} stores`
+                  : `Scroll to see all ${PROJECTS.length} stores`}
+              </span>
+              <button
+                type="button"
+                aria-expanded={listExpanded}
+                onClick={() => setListExpanded((v) => !v)}
+                className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-medium text-foreground/80 transition-colors hover:border-accent/50 hover:text-white"
+              >
+                {listExpanded ? "Collapse" : "Show all"}
+                {listExpanded ? (
+                  <FiChevronUp className="h-3.5 w-3.5" aria-hidden />
+                ) : (
+                  <FiChevronDown className="h-3.5 w-3.5" aria-hidden />
+                )}
+              </button>
+            </div>
+
+            <div
+              className={`flex flex-col gap-2 rounded-2xl border border-white/10 bg-black/25 p-2 lg:max-h-none lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 ${
+                listExpanded
+                  ? "max-h-none overflow-visible"
+                  : "max-h-[215px] overflow-y-auto overscroll-contain sm:max-h-[245px]"
+              }`}
+            >
             {PROJECTS.map((project, idx) => {
               const isSelected = idx === selectedIdx;
               const isLive = project.status === "Live";
@@ -179,6 +214,7 @@ export default function ProjectsSection() {
                 </button>
               );
             })}
+            </div>
           </div>
 
           {/* Right Column on desktop, Top preview card on mobile */}
