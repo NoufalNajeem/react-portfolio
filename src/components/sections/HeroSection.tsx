@@ -217,7 +217,7 @@ export default function HeroSection() {
             height (badge through tech icons) via grid stretch, and sized
             up at larger breakpoints so it stays big and noticeable rather
             than sitting fixed-size in an increasingly wide section */}
-        <div className="hero-visual relative mx-auto w-full max-w-[18.5rem] sm:max-w-[22rem] md:max-w-[30.8rem] lg:mx-0 xl:max-w-[35.2rem] 2xl:max-w-[39.6rem]">
+        <div className="hero-visual relative mx-auto mt-[10px] w-full max-w-[26.4rem] md:max-w-[30.8rem] lg:mx-0 lg:mt-0 xl:max-w-[35.2rem] 2xl:max-w-[39.6rem]">
           {/* dotted grid accent, echoing the reference layout */}
           <svg
             aria-hidden

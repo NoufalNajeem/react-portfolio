@@ -50,12 +50,16 @@ export default function AppsSection() {
   const [active, setActive] = useState(0);
   const [popping, setPopping] = useState(false);
   const [inView, setInView] = useState(false);
-  const [hovered, setHovered] = useState(false);
+  const [mouseHovered, setMouseHovered] = useState(false);
+  const [touchHeld, setTouchHeld] = useState(false);
 
+  const paused = mouseHovered || touchHeld;
   const sectionRef = useRef<HTMLDivElement>(null);
   const revealedRef = useRef(false);
 
   const bringToFront = useCallback((idx: number) => {
+    setMouseHovered(false);
+    setTouchHeld(false);
     setPopping(false);
     setActive(idx);
   }, []);
@@ -84,12 +88,28 @@ export default function AppsSection() {
     return () => io.disconnect();
   }, []);
 
-  // Autoplay cycle: pause when off-screen or hovered; clicking any card brings it to front
+  // Ensure touch hold always releases when the finger lifts or moves off
+  useEffect(() => {
+    if (!touchHeld) return;
+    const release = () => setTouchHeld(false);
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+    window.addEventListener("touchend", release);
+    window.addEventListener("touchcancel", release);
+    return () => {
+      window.removeEventListener("pointerup", release);
+      window.removeEventListener("pointercancel", release);
+      window.removeEventListener("touchend", release);
+      window.removeEventListener("touchcancel", release);
+    };
+  }, [touchHeld]);
+
+  // Autoplay cycle: pause when off-screen, hovered, or held by touch
   useEffect(() => {
     if (!inView) return;
 
     if (!popping) {
-      if (hovered) return;
+      if (paused) return;
       const hold = setTimeout(() => {
         setPopping(true);
       }, HOLD_MS);
@@ -101,7 +121,7 @@ export default function AppsSection() {
       setPopping(false);
     }, POP_MS);
     return () => clearTimeout(pop);
-  }, [hovered, inView, popping]);
+  }, [inView, paused, popping]);
 
   return (
     <section
@@ -165,8 +185,27 @@ export default function AppsSection() {
                     onClick={() => {
                       if (!isActive) bringToFront(i);
                     }}
-                    onMouseEnter={() => isClickable && setHovered(true)}
-                    onMouseLeave={() => setHovered(false)}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === "mouse" && isClickable) {
+                        setMouseHovered(true);
+                      }
+                    }}
+                    onPointerLeave={(e) => {
+                      if (e.pointerType === "mouse") {
+                        setMouseHovered(false);
+                      }
+                    }}
+                    onPointerDown={(e) => {
+                      if (e.pointerType !== "mouse" && isClickable) {
+                        setTouchHeld(true);
+                      }
+                    }}
+                    onPointerUp={(e) => {
+                      if (e.pointerType !== "mouse") {
+                        setTouchHeld(false);
+                      }
+                    }}
+                    onPointerCancel={() => setTouchHeld(false)}
                     className="absolute inset-0 rounded-[1.5rem] ease-out focus:outline-none"
                     style={{
                       transitionProperty: "transform, filter, opacity",

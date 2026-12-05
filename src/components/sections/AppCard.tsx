@@ -11,7 +11,7 @@ export default function AppCard({
     <div
       className="group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[1.5rem] border p-4 text-left transition-transform duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.03] sm:p-5"
       style={{
-        background: `linear-gradient(160deg, ${app.color}38 0%, rgba(12,7,14,0.92) 72%)`,
+        background: `linear-gradient(160deg, ${app.color}3a 0%, rgba(12,7,14,0.95) 72%), #0e0811`,
         borderColor: active ? `${app.color}88` : `${app.color}44`,
         backdropFilter: "blur(18px) saturate(160%)",
         WebkitBackdropFilter: "blur(18px) saturate(160%)",
