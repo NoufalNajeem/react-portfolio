@@ -162,13 +162,13 @@ export default function ProjectsSection() {
                   className="group flex w-full items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-all duration-200 xl:px-5 xl:py-3.5"
                   style={{
                     borderColor: isSelected
-                      ? `${project.logoColor}88`
+                      ? `${project.logoColor}5c`
                       : "rgba(245, 242, 243, 0.08)",
                     backgroundColor: isSelected
-                      ? `${project.logoColor}18`
+                      ? `${project.logoColor}12`
                       : "rgba(20, 13, 18, 0.55)",
                     boxShadow: isSelected
-                      ? `0 0 32px -14px ${project.logoColor}88`
+                      ? `0 0 24px -14px ${project.logoColor}55`
                       : "none",
                   }}
                 >
@@ -223,8 +223,8 @@ export default function ProjectsSection() {
             onMouseLeave={() => setHovered(false)}
             className="order-1 flex flex-col justify-between overflow-hidden rounded-[1.75rem] border bg-surface/70 p-4 backdrop-blur-xl sm:p-6 lg:order-2 lg:col-span-7"
             style={{
-              borderColor: `${current.logoColor}44`,
-              boxShadow: `0 0 64px -24px ${current.logoColor}66, inset 0 1px 0 rgba(255,255,255,0.1)`,
+              borderColor: `${current.logoColor}33`,
+              boxShadow: `0 0 48px -26px ${current.logoColor}44, inset 0 1px 0 rgba(255,255,255,0.08)`,
             }}
           >
             {/* Top Bar: Domain + Homepage / PLP / PDP Tabs */}

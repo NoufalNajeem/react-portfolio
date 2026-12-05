@@ -2,6 +2,9 @@ import type { IconType } from "react-icons";
 import {
   SiShopify,
   SiReact,
+  SiNextdotjs,
+  SiTypescript,
+  SiTailwindcss,
   SiNodedotjs,
   SiExpress,
   SiJavascript,
@@ -14,8 +17,12 @@ import {
   SiGraphql,
   SiGit,
   SiGithub,
+  SiGitlab,
+  SiJira,
   SiPostman,
+  SiFigma,
 } from "react-icons/si";
+import { RiFileExcel2Fill } from "react-icons/ri";
 import { FiCode } from "react-icons/fi";
 
 export type SkillRing = "core" | "inner" | "middle" | "outer";
@@ -29,9 +36,8 @@ export type Skill = {
   pairs: string[];
 };
 
-// Pulled straight from the resume's Technical Skills section: Shopify +
-// Liquid at the core, the React/Node toolbox for apps and extensions, the
-// backend/database stack, and the tools used day to day.
+// Pulled from Technical Skills: Shopify + Liquid at the core, React/Next/TS
+// for storefronts & extensions, backend/DB stack, and workflow/collaboration tools.
 export const SKILLS: Skill[] = [
   {
     id: "shopify",
@@ -39,7 +45,7 @@ export const SKILLS: Skill[] = [
     icon: SiShopify,
     color: "#95BF47",
     ring: "core",
-    pairs: ["liquid", "react", "node", "graphql", "git"],
+    pairs: ["liquid", "react", "nextjs", "node", "graphql", "git"],
   },
   {
     id: "liquid",
@@ -56,7 +62,23 @@ export const SKILLS: Skill[] = [
     icon: SiReact,
     color: "#61DAFB",
     ring: "inner",
-    pairs: ["shopify", "node", "graphql", "javascript", "css3"],
+    pairs: ["shopify", "nextjs", "typescript", "node", "graphql", "tailwind"],
+  },
+  {
+    id: "nextjs",
+    name: "Next.js",
+    icon: SiNextdotjs,
+    color: "#ffffff",
+    ring: "inner",
+    pairs: ["react", "typescript", "tailwind", "node", "graphql"],
+  },
+  {
+    id: "typescript",
+    name: "TypeScript",
+    icon: SiTypescript,
+    color: "#3178C6",
+    ring: "inner",
+    pairs: ["react", "nextjs", "javascript", "node", "graphql"],
   },
   {
     id: "javascript",
@@ -64,7 +86,7 @@ export const SKILLS: Skill[] = [
     icon: SiJavascript,
     color: "#F7DF1E",
     ring: "inner",
-    pairs: ["liquid", "react", "node", "html5", "css3"],
+    pairs: ["liquid", "react", "typescript", "node", "html5", "css3"],
   },
   {
     id: "html5",
@@ -80,7 +102,15 @@ export const SKILLS: Skill[] = [
     icon: SiCss,
     color: "#2F9FD1",
     ring: "inner",
-    pairs: ["liquid", "html5", "react", "javascript"],
+    pairs: ["liquid", "html5", "tailwind", "react"],
+  },
+  {
+    id: "tailwind",
+    name: "Tailwind CSS",
+    icon: SiTailwindcss,
+    color: "#38BDF8",
+    ring: "inner",
+    pairs: ["react", "nextjs", "css3", "figma"],
   },
   // Middle ring: Backend & APIs
   {
@@ -89,7 +119,7 @@ export const SKILLS: Skill[] = [
     icon: SiNodedotjs,
     color: "#5FA04E",
     ring: "middle",
-    pairs: ["shopify", "react", "express", "graphql", "mongodb"],
+    pairs: ["shopify", "react", "nextjs", "typescript", "express", "graphql", "mongodb"],
   },
   {
     id: "express",
@@ -105,7 +135,7 @@ export const SKILLS: Skill[] = [
     icon: SiGraphql,
     color: "#E10098",
     ring: "middle",
-    pairs: ["shopify", "react", "node", "postman"],
+    pairs: ["shopify", "react", "nextjs", "node", "postman"],
   },
   {
     id: "python",
@@ -113,7 +143,7 @@ export const SKILLS: Skill[] = [
     icon: SiPython,
     color: "#3776AB",
     ring: "middle",
-    pairs: ["django", "mysql", "postman"],
+    pairs: ["django", "mysql", "excel", "postman"],
   },
   {
     id: "django",
@@ -146,7 +176,7 @@ export const SKILLS: Skill[] = [
     icon: SiGit,
     color: "#F05032",
     ring: "outer",
-    pairs: ["github", "shopify", "liquid"],
+    pairs: ["github", "gitlab", "shopify", "liquid"],
   },
   {
     id: "github",
@@ -154,7 +184,31 @@ export const SKILLS: Skill[] = [
     icon: SiGithub,
     color: "#ffffff",
     ring: "outer",
-    pairs: ["git", "shopify"],
+    pairs: ["git", "nextjs", "shopify"],
+  },
+  {
+    id: "gitlab",
+    name: "GitLab",
+    icon: SiGitlab,
+    color: "#FC6D26",
+    ring: "outer",
+    pairs: ["git", "jira", "shopify"],
+  },
+  {
+    id: "jira",
+    name: "Jira",
+    icon: SiJira,
+    color: "#2684FF",
+    ring: "outer",
+    pairs: ["gitlab", "github", "figma", "excel"],
+  },
+  {
+    id: "excel",
+    name: "Excel",
+    icon: RiFileExcel2Fill,
+    color: "#2EA868",
+    ring: "outer",
+    pairs: ["shopify", "jira", "python"],
   },
   {
     id: "postman",
@@ -163,5 +217,13 @@ export const SKILLS: Skill[] = [
     color: "#FF6C37",
     ring: "outer",
     pairs: ["graphql", "express", "node", "python"],
+  },
+  {
+    id: "figma",
+    name: "Figma",
+    icon: SiFigma,
+    color: "#F24E1E",
+    ring: "outer",
+    pairs: ["tailwind", "react", "shopify", "jira"],
   },
 ];

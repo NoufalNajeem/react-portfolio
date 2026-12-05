@@ -26,7 +26,7 @@ const ORBIT_RINGS: RingConfig[] = [
   {
     key: "inner",
     label: "Frontend & Extensions",
-    ratio: 0.42,
+    ratio: 0.46,
     tilt: -0.14,
     speed: 0.28,
     accent: "#61DAFB",
@@ -34,7 +34,7 @@ const ORBIT_RINGS: RingConfig[] = [
   {
     key: "middle",
     label: "Backend & APIs",
-    ratio: 0.71,
+    ratio: 0.73,
     tilt: 0.1,
     speed: -0.18,
     accent: "#E10098",
@@ -77,9 +77,10 @@ function ellipsePoint(
 function getRingMetrics(w: number, h: number) {
   const cx = w / 2;
   const cy = h / 2;
-  const maxRx = Math.max(125, Math.min(w * 0.44, 520));
-  const maxRy = Math.max(132, Math.min(h * 0.41, 275));
-  const coreSpread = w < 480 ? 27 : w < 768 ? 36 : w < 1024 ? 46 : 54;
+  const isMobile = w < 640;
+  const maxRx = Math.max(148, Math.min(w * (isMobile ? 0.465 : 0.465), 572));
+  const maxRy = Math.max(155, Math.min(h * (isMobile ? 0.43 : 0.41), 275));
+  const coreSpread = w < 480 ? 25 : w < 768 ? 36 : w < 1024 ? 46 : 54;
   return { cx, cy, maxRx, maxRy, coreSpread };
 }
 
@@ -356,7 +357,7 @@ export default function SkillsSection() {
           onClick={(e) => {
             if (e.target === e.currentTarget) setPinnedId(null);
           }}
-          className="skills-reveal relative mx-auto mt-6 h-[390px] w-full max-w-[1260px] sm:h-[440px] md:h-[540px] lg:h-[600px] xl:h-[660px] 2xl:h-[700px]"
+          className="skills-reveal relative mx-auto mt-6 h-[460px] w-full max-w-[1400px] sm:h-[500px] md:h-[540px] lg:h-[600px] xl:h-[660px] 2xl:h-[700px]"
         >
           {/* Central core ambient aura */}
           <div

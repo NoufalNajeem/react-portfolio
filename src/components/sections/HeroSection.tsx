@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import {
   SiShopify,
   SiReact,
+  SiNextdotjs,
   SiNodedotjs,
   SiJavascript,
   SiHtml5,
@@ -24,14 +25,14 @@ const ROTATING_BUILDS = [
   "checkout flows",
 ];
 
-// each icon lights up in its own official brand colour on hover
 const TECH_ICONS = [
   { Icon: SiShopify, label: "Shopify", color: "#95BF47" },
   { Icon: SiReact, label: "React", color: "#61DAFB" },
+  { Icon: SiNextdotjs, label: "Next.js", color: "#E5E7EB" },
   { Icon: SiNodedotjs, label: "Node.js", color: "#5FA04E" },
   { Icon: SiJavascript, label: "JavaScript", color: "#F7DF1E" },
   { Icon: SiHtml5, label: "HTML5", color: "#E34F26" },
-  { Icon: SiCss, label: "CSS3", color: "#1572B6" },
+  { Icon: SiCss, label: "CSS3", color: "#2F9FD1" },
   { Icon: SiMongodb, label: "MongoDB", color: "#47A248" },
 ];
 
@@ -106,6 +107,19 @@ export default function HeroSection() {
           "-=0.6"
         )
         .from(".hero-stat", { y: 14, opacity: 0, duration: 0.4, stagger: 0.08 }, "-=0.2");
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.to(".hero-tech-wave", {
+          y: -5,
+          duration: 1.2,
+          ease: "sine.inOut",
+          stagger: {
+            each: 0.15,
+            repeat: -1,
+            yoyo: true,
+          },
+        });
+      }
     }, rootRef);
 
     return () => ctx.revert();
@@ -200,15 +214,28 @@ export default function HeroSection() {
           <p className="mt-6 text-xs uppercase tracking-[0.25em] text-foreground/40 md:mt-10 xl:text-sm">
             Technologies I work with
           </p>
-          <div className="mt-3 flex flex-wrap items-center gap-4 text-xl text-foreground/60 md:mt-4 md:gap-5 md:text-2xl xl:gap-6 xl:text-3xl">
+          <div className="mt-3 flex flex-wrap items-center gap-4 text-xl md:mt-4 md:gap-5 md:text-2xl xl:gap-6 xl:text-3xl">
             {TECH_ICONS.map(({ Icon, label, color }) => (
-              <Icon
+              <span
                 key={label}
+                tabIndex={0}
                 aria-label={label}
-                role="img"
-                style={{ "--brand": color } as CSSProperties}
-                className="hero-tech-icon cursor-pointer transition-[color,transform] duration-200 hover:-translate-y-1 hover:scale-110 hover:text-(--brand)"
-              />
+                className="hero-tech-icon group relative inline-flex cursor-pointer items-center justify-center rounded-md p-0.5 focus:outline-none"
+              >
+                <span className="hero-tech-wave inline-flex">
+                  <Icon
+                    aria-hidden
+                    style={{ color }}
+                    className="block h-[1em] w-[1em] opacity-90 transition-[opacity,transform] duration-200 group-hover:-translate-y-1 group-hover:scale-110 group-hover:opacity-100 group-focus-visible:-translate-y-1 group-focus-visible:scale-110"
+                  />
+                </span>
+                <span
+                  role="tooltip"
+                  className="pointer-events-none absolute -top-8 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/15 bg-[#140d12]/95 px-2.5 py-0.5 text-[11px] font-medium text-white opacity-0 shadow-lg backdrop-blur-md transition-all duration-200 group-hover:-top-9 group-hover:opacity-100 group-focus-visible:-top-9 group-focus-visible:opacity-100"
+                >
+                  {label}
+                </span>
+              </span>
             ))}
           </div>
         </div>

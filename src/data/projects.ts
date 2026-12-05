@@ -34,7 +34,7 @@ export const PROJECTS: Project[] = [
     descriptor: "Online Store 2.0 theme & custom sections",
     storeSummary:
       "Eco-friendly DIY candle making, fragrance oils, wooden wicks, vessels & maker supplies.",
-    logoColor: "#E87A3D",
+    logoColor: "#D89C74",
     gradient: "linear-gradient(160deg, #2b1405 0%, #7a3a0a 45%, #e8992a 100%)",
     accent: "#ffb347",
     screens: [
@@ -52,7 +52,7 @@ export const PROJECTS: Project[] = [
       "Live gold pricing, price breakup, location & pincode delivery checks, and complex custom sections",
     storeSummary:
       "Fine gold & diamond jewellery storefront with live 18KT/22KT gold rate updates, transparent price breakup & bridal collections.",
-    logoColor: "#E63982",
+    logoColor: "#D47A9F",
     gradient: "linear-gradient(160deg, #1a0510 0%, #6b083b 45%, #d4a017 100%)",
     accent: "#ffd166",
     screens: [
@@ -70,7 +70,7 @@ export const PROJECTS: Project[] = [
     descriptor: "Storefront build & checkout customization",
     storeSummary:
       "Official UAE Reebok storefront for athletic footwear, Classic heritage drops & training gear.",
-    logoColor: "#E41D1B",
+    logoColor: "#D97372",
     gradient: "linear-gradient(160deg, #0a0a0a 0%, #2a0a0a 55%, #c41616 100%)",
     accent: "#ff4d4d",
     screens: [
@@ -88,7 +88,7 @@ export const PROJECTS: Project[] = [
     descriptor: "Shopify storefront development",
     storeSummary:
       "Contemporary architectural kitchens, beds & bespoke furniture storefront for South Africa.",
-    logoColor: "#E2D9CE",
+    logoColor: "#DDD5CA",
     gradient: "linear-gradient(160deg, #0d0c0b 0%, #2e2620 45%, #8c7762 100%)",
     accent: "#c8b6a0",
     screens: [
@@ -106,7 +106,7 @@ export const PROJECTS: Project[] = [
     descriptor: "Shopify theme development",
     storeSummary:
       "Bespoke fine jewellery storefront featuring luxury collection layouts and custom Liquid sections.",
-    logoColor: "#D4AF5A",
+    logoColor: "#D2BA7E",
     gradient: "linear-gradient(160deg, #120e07 0%, #4d3b18 45%, #c9a84c 100%)",
     accent: "#e4c875",
     screens: [
@@ -124,7 +124,7 @@ export const PROJECTS: Project[] = [
     descriptor: "Storefront build & checkout customization",
     storeSummary:
       "Official Saudi Arabia Reebok storefront tailored for regional payments, drops & activewear.",
-    logoColor: "#E41D1B",
+    logoColor: "#D97372",
     gradient: "linear-gradient(160deg, #0a0a0a 0%, #241026 45%, #9c1f5c 100%)",
     accent: "#ff6fa5",
     screens: [
@@ -142,7 +142,7 @@ export const PROJECTS: Project[] = [
     descriptor: "Storefront customization & app integrations",
     storeSummary:
       "Plant-powered hair growth vitamins, scalp elixirs, and holistic curl care products.",
-    logoColor: "#CFAA50",
+    logoColor: "#CDB272",
     gradient: "linear-gradient(160deg, #2a120f 0%, #7a2e1f 45%, #d97a4a 100%)",
     accent: "#f29a6b",
     screens: [
@@ -160,7 +160,7 @@ export const PROJECTS: Project[] = [
     descriptor: "Theme development & performance optimization",
     storeSummary:
       "Luxury home perfumery, artisan candles, diffusers & scent experiences inspired by Napa Valley.",
-    logoColor: "#EFE6D5",
+    logoColor: "#E5DDD0",
     gradient: "linear-gradient(160deg, #150a2a 0%, #4b1f7a 45%, #b07bdb 100%)",
     accent: "#c79bff",
     screens: [
