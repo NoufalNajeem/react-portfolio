@@ -131,7 +131,7 @@ export const SKILLS: Skill[] = [
   },
   {
     id: "graphql",
-    name: "Admin GraphQL",
+    name: "GraphQL",
     icon: SiGraphql,
     color: "#E10098",
     ring: "middle",

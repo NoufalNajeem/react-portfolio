@@ -7,11 +7,6 @@ import ReplayableMedia from "@/components/media/ReplayableMedia";
 
 const QUICK_FACTS = [
   {
-    icon: FiMapPin,
-    label: "Based in",
-    value: "Kollam, Kerala, India",
-  },
-  {
     icon: FiBriefcase,
     label: "Currently",
     value: "Shopify Developer @ Codilar",
@@ -20,6 +15,11 @@ const QUICK_FACTS = [
     icon: FiBookOpen,
     label: "Education",
     value: "MCA, University of Kerala",
+  },
+  {
+    icon: FiMapPin,
+    label: "Based in",
+    value: "Kollam, Kerala, India",
   },
 ];
 
