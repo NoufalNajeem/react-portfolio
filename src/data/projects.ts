@@ -44,6 +44,24 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: "malabar",
+    name: "Malabar Gold & Diamonds",
+    market: "India",
+    status: "In Progress",
+    descriptor:
+      "Live gold pricing, price breakup, location & pincode delivery checks, and complex custom sections",
+    storeSummary:
+      "Fine gold & diamond jewellery storefront with live 18KT/22KT gold rate updates, transparent price breakup & bridal collections.",
+    logoColor: "#E63982",
+    gradient: "linear-gradient(160deg, #1a0510 0%, #6b083b 45%, #d4a017 100%)",
+    accent: "#ffd166",
+    screens: [
+      { label: "Homepage", src: "/media/projects/malabar-home.webp" },
+      { label: "PLP", src: "/media/projects/malabar-plp.webp" },
+      { label: "PDP", src: "/media/projects/malabar-pdp.webp" },
+    ],
+  },
+  {
     id: "reebok-uae",
     name: "Reebok UAE",
     market: "United Arab Emirates",
@@ -62,35 +80,17 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    id: "malabar",
-    name: "Malabar",
-    subtitle: "Gold & Diamonds",
-    market: "India",
-    status: "In Progress",
-    descriptor: "Complex page builds & custom sections",
-    storeSummary:
-      "Fine gold & diamond jewellery storefront with custom editorial page builds and filtering.",
-    logoColor: "#E03E8C",
-    gradient: "linear-gradient(160deg, #1a0510 0%, #6b083b 45%, #d4a017 100%)",
-    accent: "#ffd166",
-    screens: [
-      { label: "Homepage", src: "/media/projects/malabar-home.webp" },
-      { label: "PLP", src: "/media/projects/malabar-plp.webp" },
-      { label: "PDP", src: "/media/projects/malabar-pdp.webp" },
-    ],
-  },
-  {
     id: "nuova-casa",
     name: "Nuova Casa",
-    subtitle: "Home & Architecture",
+    subtitle: "Architectural Living",
     market: "South Africa",
     status: "In Progress",
     descriptor: "Shopify storefront development",
     storeSummary:
-      "Contemporary homeware & interior furniture storefront built for the South African market.",
-    logoColor: "#CFE8C6",
-    gradient: "linear-gradient(160deg, #0c140e 0%, #2f4a35 45%, #a9c9a0 100%)",
-    accent: "#cfe8c6",
+      "Contemporary architectural kitchens, beds & bespoke furniture storefront for South Africa.",
+    logoColor: "#E2D9CE",
+    gradient: "linear-gradient(160deg, #0d0c0b 0%, #2e2620 45%, #8c7762 100%)",
+    accent: "#c8b6a0",
     screens: [
       { label: "Homepage", src: "/media/projects/nuova-casa-home.webp" },
       { label: "PLP", src: "/media/projects/nuova-casa-plp.webp" },
@@ -106,8 +106,8 @@ export const PROJECTS: Project[] = [
     descriptor: "Shopify theme development",
     storeSummary:
       "Bespoke fine jewellery storefront featuring luxury collection layouts and custom Liquid sections.",
-    logoColor: "#E4C875",
-    gradient: "linear-gradient(160deg, #060a1a 0%, #142a5c 45%, #c9a84c 100%)",
+    logoColor: "#D4AF5A",
+    gradient: "linear-gradient(160deg, #120e07 0%, #4d3b18 45%, #c9a84c 100%)",
     accent: "#e4c875",
     screens: [
       { label: "Homepage", src: "/media/projects/hz-jewellers-home.webp" },
@@ -160,7 +160,7 @@ export const PROJECTS: Project[] = [
     descriptor: "Theme development & performance optimization",
     storeSummary:
       "Luxury home perfumery, artisan candles, diffusers & scent experiences inspired by Napa Valley.",
-    logoColor: "#E8D8BE",
+    logoColor: "#EFE6D5",
     gradient: "linear-gradient(160deg, #150a2a 0%, #4b1f7a 45%, #b07bdb 100%)",
     accent: "#c79bff",
     screens: [

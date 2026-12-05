@@ -113,8 +113,8 @@ export default function ProjectsSection() {
 
         {/* Editorial Split Spotlight */}
         <div className="projects-reveal mt-8 grid grid-cols-1 items-stretch gap-6 lg:mt-12 lg:grid-cols-12 lg:gap-8">
-          {/* Left Column: Numbered Store Selector */}
-          <div className="flex flex-col gap-2 lg:col-span-5">
+          {/* Left Column on desktop, Bottom scrollable list on mobile */}
+          <div className="order-2 flex max-h-[220px] flex-col gap-2 overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-black/25 p-2 sm:max-h-[250px] lg:order-1 lg:col-span-5 lg:max-h-none lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
             {PROJECTS.map((project, idx) => {
               const isSelected = idx === selectedIdx;
               const isLive = project.status === "Live";
@@ -181,11 +181,11 @@ export default function ProjectsSection() {
             })}
           </div>
 
-          {/* Right Column: Live Store Screenshot Carousel + Store Overview */}
+          {/* Right Column on desktop, Top preview card on mobile */}
           <div
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
-            className="flex flex-col justify-between overflow-hidden rounded-[1.75rem] border bg-surface/70 p-4 backdrop-blur-xl sm:p-6 lg:col-span-7"
+            className="order-1 flex flex-col justify-between overflow-hidden rounded-[1.75rem] border bg-surface/70 p-4 backdrop-blur-xl sm:p-6 lg:order-2 lg:col-span-7"
             style={{
               borderColor: `${current.logoColor}44`,
               boxShadow: `0 0 64px -24px ${current.logoColor}66, inset 0 1px 0 rgba(255,255,255,0.1)`,
